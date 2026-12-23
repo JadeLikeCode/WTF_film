@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the F@ck? A short film by Jade Bayonet</title>
+<meta name="description" content="Come in, say one line, leave. The auditions are the film. Austin, Texas, January 2027.">
+<meta property="og:title" content="What the F@ck?">
+<meta property="og:description" content="Come in, say one line, leave. The auditions are the film. Austin, Texas, January 2027.">
+<meta name="theme-color" content="#B6FF00">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 9 9'><path fill='%23B6FF00' d='M-1-1h9v9h-9z'/><path d='M1 0h5v1h-5zM0 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM2 4h4v1h-4zM0 5h1v1h-1zM1 6h5v1h-5z'/></svg>">
+<style>
+@font-face { font-family: "Silkscreen"; src: url("fonts/silkscreen.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root { --lime: #B6FF00; --black: #000; --edge: clamp(20px, 5vw, 72px); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--lime); -webkit-text-size-adjust: 100%; }
+body { font: 500 20px/1.5 "Atkinson Hyperlegible", Verdana, sans-serif; color: var(--black); }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+h2 { font: 400 clamp(32px, 6vw, 56px)/1 "Silkscreen", monospace; margin-bottom: 32px; text-wrap: balance; }
+
+.hero { min-height: 100svh; padding: var(--edge); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.hero h1 { line-height: 0; }
+.hero svg { display: block; width: min(100%, calc((100svh - 300px) * 1.35)); min-width: min(100%, 280px); height: auto; }
+.hero p { font-size: clamp(20px, 2.6vw, 30px); line-height: 1.3; }
+.hero p:first-child, .say, .line, dt { font-weight: 700; }
+.hero p + p { margin-top: 16px; font-size: 20px; line-height: 1.5; }
+
+.block { padding: clamp(56px, 9vw, 112px) var(--edge); }
+.takes { display: grid; gap: 48px; }
+h3 { font: 400 clamp(24px, 2.1vw, 30px)/1.1 "Silkscreen", monospace; text-wrap: balance; margin-bottom: 16px; }
+.takes p { max-width: 38ch; }
+.takes p + p { margin-top: 12px; }
+.takes .say { font-size: clamp(28px, 2.8vw, 36px); line-height: 1.2; margin-bottom: 24px; }
+
+.scene { background: var(--black); color: var(--lime); }
+.line { margin-top: 12px; font-size: clamp(24px, 3.6vw, 44px); line-height: 1.3; max-width: 30ch; min-height: 7.8em; }
+button { font: 400 24px/1.2 "Silkscreen", monospace; color: var(--black); background: var(--lime); border: 0; border-radius: 0; padding: 18px 24px; margin-top: 32px; cursor: pointer; }
+button:hover { background: #fff; }
+button:active { transform: translateY(4px); }
+.scene .note { max-width: 46ch; }
+.scene .note + .note, button + .note { margin-top: 32px; }
+
+dl { display: grid; gap: 24px; }
+dd { margin: 0; max-width: 46ch; }
+.signup { display: inline-block; font: 400 24px/1.2 "Silkscreen", monospace; background: var(--black); color: var(--lime); padding: 18px 24px; text-decoration: none; margin-top: 56px; }
+.signup:hover { background: #fff; color: var(--black); }
+footer { padding: 0 var(--edge) var(--edge); }
+footer p { overflow-wrap: anywhere; }
+
+@media (min-width: 1000px) {
+  .line { min-height: 5.2em; }
+  .takes { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  dl > div { display: grid; grid-template-columns: 10ch 1fr; gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1><svg viewBox="0 0 27.1 20" role="img" aria-label="What the F@ck?" shape-rendering="crispEdges"><path d="M0.00 0h1v1h-1zM4.00 0h1v1h-1zM0.00 1h1v1h-1zM2.00 1h1v1h-1zM4.00 1h1v1h-1zM0.00 2h1v1h-1zM2.00 2h1v1h-1zM4.00 2h1v1h-1zM0.00 3h1v1h-1zM2.00 3h1v1h-1zM4.00 3h1v1h-1zM1.00 4h1v1h-1zM3.00 4h1v1h-1zM6.35 0h1v1h-1zM9.35 0h1v1h-1zM6.35 1h1v1h-1zM9.35 1h1v1h-1zM6.35 2h4v1h-4zM6.35 3h1v1h-1zM9.35 3h1v1h-1zM6.35 4h1v1h-1zM9.35 4h1v1h-1zM12.70 0h2v1h-2zM11.70 1h1v1h-1zM14.70 1h1v1h-1zM11.70 2h4v1h-4zM11.70 3h1v1h-1zM14.70 3h1v1h-1zM11.70 4h1v1h-1zM14.70 4h1v1h-1zM17.05 0h3v1h-3zM18.05 1h1v1h-1zM18.05 2h1v1h-1zM18.05 3h1v1h-1zM18.05 4h1v1h-1zM0.00 7h3v1h-3zM1.00 8h1v1h-1zM1.00 9h1v1h-1zM1.00 10h1v1h-1zM1.00 11h1v1h-1zM4.35 7h1v1h-1zM7.35 7h1v1h-1zM4.35 8h1v1h-1zM7.35 8h1v1h-1zM4.35 9h4v1h-4zM4.35 10h1v1h-1zM7.35 10h1v1h-1zM4.35 11h1v1h-1zM7.35 11h1v1h-1zM9.70 7h3v1h-3zM9.70 8h1v1h-1zM9.70 9h3v1h-3zM9.70 10h1v1h-1zM9.70 11h3v1h-3zM0.00 14h3v1h-3zM0.00 15h1v1h-1zM0.00 16h3v1h-3zM0.00 17h1v1h-1zM0.00 18h1v1h-1zM5.00 13h5v1h-5zM4.00 14h1v1h-1zM10.00 14h1v1h-1zM4.00 15h1v1h-1zM6.00 15h3v1h-3zM10.00 15h1v1h-1zM4.00 16h1v1h-1zM6.00 16h1v1h-1zM8.00 16h1v1h-1zM10.00 16h1v1h-1zM4.00 17h1v1h-1zM6.00 17h4v1h-4zM4.00 18h1v1h-1zM5.00 19h5v1h-5zM13.35 14h2v1h-2zM12.35 15h1v1h-1zM15.35 15h1v1h-1zM12.35 16h1v1h-1zM12.35 17h1v1h-1zM15.35 17h1v1h-1zM13.35 18h2v1h-2zM17.70 14h1v1h-1zM20.70 14h1v1h-1zM17.70 15h1v1h-1zM19.70 15h1v1h-1zM17.70 16h2v1h-2zM17.70 17h1v1h-1zM19.70 17h1v1h-1zM17.70 18h1v1h-1zM20.70 18h1v1h-1zM23.05 14h3v1h-3zM26.05 15h1v1h-1zM24.05 16h2v1h-2zM24.05 18h1v1h-1z"/></svg></h1>
+  <div>
+    <p>Come in, say one line, leave.<br>The auditions are the film.</p>
+    <p>A short film by Jade Bayonet. Austin, Texas, January 2027.</p>
+  </div>
+</header>
+
+<main>
+  <section class="block" style="padding-top:56px">
+    <h2>What you'll do</h2>
+    <div class="takes">
+      <div>
+        <h3>1. Walk in</h3>
+        <p>It's just you, one person at a time. There's a camera and a backdrop. The whole thing takes 2 to 3 minutes.</p>
+      </div>
+      <div>
+        <h3>2. Say the line</h3>
+        <p>Look at the camera and say:</p>
+        <p class="say">"What the f@ck?"</p>
+        <p>The tone is up to you. Mad, confused, heartbroken, thrilled. You decide.</p>
+      </div>
+      <div>
+        <h3>3. Put a spin on it</h3>
+        <p>Now riff on it a little. Add to it, change it, play around. Like:</p>
+        <p>"What the f@ck is going on?"<br>"What the f@ck is happening?"</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block scene">
+    <h3>4. Make it a scene</h3>
+    <p class="note">Now say it to someone. You decide who they are and what they did. Keep it short.</p>
+    <p class="note">Need an idea? Try this one:</p>
+    <p class="line" id="line" aria-live="polite">What the f@ck, Kevin? I thought you said you'd have this paperwork on my desk by 3. This is unacceptable.</p>
+    <button type="button" id="next">Give me another</button>
+    <p class="note">Use one, change it, or make up your own.</p>
+  </section>
+
+  <section class="block">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>When</dt><dd>Early January 2027. I'll email you the date and your time.</dd></div>
+      <div><dt>Where</dt><dd>Austin, Texas. I'll email you the address.</dd></div>
+      <div><dt>Who</dt><dd>Anyone 18 or older. No experience needed.</dd></div>
+      <div><dt>Pay</dt><dd>It's unpaid.</dd></div>
+      <div><dt>Release</dt><dd>You'll sign one when you get there, so I can use your take.</dd></div>
+      <div><dt>The cut</dt><dd>Not everyone makes the final film.</dd></div>
+    </dl>
+    <a class="signup" href="https://tally.so/r/Vp8QDM">Sign up</a>
+  </section>
+</main>
+
+<footer>
+  <p>Questions? <a href="mailto:whatthefuckfilm@gmail.com">Email me</a> or find me on Instagram, <a href="https://www.instagram.com/jadebayonet">@jadebayonet</a>.</p>
+</footer>
+
+<script src="ideas.js"></script>
+<script>
+const lines = ideas.split("\n").map(l => l.trim()).filter(Boolean);
+const line = document.getElementById("line");
+let deck = [];
+document.getElementById("next").addEventListener("click", () => {
+  if (!deck.length) deck = lines.filter(l => l !== line.textContent).sort(() => Math.random() - 0.5);
+  line.textContent = deck.pop();
+});
+</script>
+</body>
+</html>
