@@ -10,140 +10,137 @@
 <meta name="theme-color" content="#B6FF00">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 9 9'><path fill='%23B6FF00' d='M-1-1h9v9h-9z'/><path d='M1 0h5v1h-5zM0 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM2 4h4v1h-4zM0 5h1v1h-1zM1 6h5v1h-5z'/></svg>">
 <style>
-/* The ABC Diatype files are trial versions. If they are missing, the page uses Inter. */
-@font-face { font-family: "ABC Diatype"; src: url("fonts/ABC%20Diatype/ABC%20Diatype/ABCDiatype-Regular-Trial.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "ABC Diatype"; src: url("fonts/ABC%20Diatype/ABC%20Diatype/ABCDiatype-Medium-Trial.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 
-:root { --lime: #B6FF00; --black: #000; --edge: clamp(20px, 5vw, 72px); }
-* { box-sizing: border-box; margin: 0; }
+/* Two type sizes, one column, lime and black. */
+:root { --lime: #B6FF00; --black: #000; --white: #fff; --rule: clamp(3px, .4vw, 4px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--lime); -webkit-text-size-adjust: 100%; }
-body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font: 400 19px/1.5 "ABC Diatype", "Inter", Helvetica, Arial, sans-serif; letter-spacing: -0.01em; color: var(--black); }
-a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-a:hover { text-decoration-thickness: 4px; }
-:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
-h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 500; line-height: 1.05; letter-spacing: -0.035em; margin-bottom: 48px; text-wrap: balance; }
+body { width: min(960px, 100% - 40px); margin: 0 auto; color: var(--black); font: 400 20px/1.45 "Space Grotesk", Helvetica, Arial, sans-serif; letter-spacing: -.005em; }
+h2, .big { font-size: clamp(36px, 6.25vw, 60px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+p { max-width: 680px; }
+p + p { margin-top: 12px; }
+strong, dt { font-weight: 700; }
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: var(--rule) solid var(--black); outline-offset: 4px; }
 
-.hero { min-height: 100svh; padding: var(--edge); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
-.hero h1 { line-height: 0; }
-.hero svg { display: block; width: min(100%, calc((100svh - 300px) * 1.35)); min-width: min(100%, 280px); height: auto; }
-.hero p { font-size: clamp(20px, 2.6vw, 30px); line-height: 1.3; }
-.hero p:first-child, .say, .line, dt { font-weight: 500; }
-.hero p + p { margin-top: 16px; font-size: inherit; line-height: 1.5; }
+header { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(28px, 8vh, 72px) 0 clamp(32px, 5vw, 48px); }
+h1 { line-height: 0; margin-bottom: clamp(36px, 5.4vw, 52px); }
+h1 svg { display: block; width: 100%; height: auto; }
+header .big { max-width: none; margin-bottom: clamp(16px, 2vw, 20px); }
+.down { display: block; width: clamp(32px, 4.2vw, 40px); }
+.down svg { display: block; width: 100%; height: auto; }
 
-.block { padding: clamp(56px, 9vw, 112px) var(--edge); }
-h3 { font-size: 21px; font-weight: 500; line-height: 1.3; text-transform: uppercase; }
-.step { display: grid; gap: 16px; align-content: start; }
-.takes { display: grid; gap: 56px; }
-.takes h3 { padding-bottom: 14px; border-bottom: 3px solid var(--black); }
-.step p { max-width: 46ch; }
-.step p + p { margin-top: 16px; }
+section { border-top: var(--rule) solid var(--black); padding: clamp(28px, 3.75vw, 36px) 0 clamp(40px, 5.8vw, 56px); }
+h2 { margin-bottom: clamp(12px, 1.7vw, 16px); }
 
-.scene { background: var(--black); color: var(--lime); }
-.idea { margin-top: 56px; }
-.step .line { color: #fff; letter-spacing: -0.02em; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.3; max-width: 36ch; min-height: 6.5em; }
-button { font: inherit; font-size: 20px; font-weight: 500; line-height: 1.2; color: var(--black); background: var(--lime); border: 0; border-radius: 0; padding: 18px 24px; margin: 24px 0; cursor: pointer; }
-button:hover { background: #fff; }
-button:active { transform: translateY(4px); }
+.idea { margin-top: clamp(28px, 3.75vw, 36px); padding: clamp(20px, 3.75vw, 36px); background: var(--white); border: var(--rule) solid var(--black); }
+.idea .big { max-width: none; margin: clamp(18px, 2.5vw, 24px) 0; text-wrap: wrap; }
+button { font: inherit; font-weight: 700; letter-spacing: inherit; color: var(--white); background: var(--black); border: 0; border-radius: 0; padding: 12px 20px; margin-bottom: clamp(18px, 2.5vw, 24px); cursor: pointer; }
+button:hover { background: var(--lime); color: var(--black); box-shadow: inset 0 0 0 var(--rule) var(--black); }
+button:active { transform: translateY(2px); }
 
-dl { display: grid; gap: 24px; }
-dd { margin: 0; max-width: 46ch; }
-.signup { display: inline-block; font: inherit; font-size: 20px; font-weight: 500; line-height: 1.2; background: var(--black); color: var(--lime); padding: 18px 24px; text-decoration: none; margin-top: 56px; }
-.signup:hover { background: #fff; color: var(--black); }
-footer { padding: 0 var(--edge) var(--edge); }
-footer p { overflow-wrap: anywhere; }
+dl { display: grid; gap: 14px; }
+.signup a { text-decoration-thickness: var(--rule); text-underline-offset: .1em; }
+.signup a:hover { background: var(--black); color: var(--lime); }
 
-@media (min-width: 1000px) {
-  .takes { grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .takes p { max-width: 320px; text-wrap: balance; }
-  .step .line { min-height: 3.9em; }
-  dl > div { display: grid; grid-template-columns: 10ch 1fr; gap: 24px; }
+@media (min-width: 700px) {
+  dl { gap: 6px; }
+  dl > div { display: grid; grid-template-columns: 120px 1fr; gap: 24px; }
 }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <h1><svg viewBox="0 0 27.1 20" role="img" aria-label="What the F@ck?" shape-rendering="crispEdges"><path d="M0.00 0h1v1h-1zM4.00 0h1v1h-1zM0.00 1h1v1h-1zM2.00 1h1v1h-1zM4.00 1h1v1h-1zM0.00 2h1v1h-1zM2.00 2h1v1h-1zM4.00 2h1v1h-1zM0.00 3h1v1h-1zM2.00 3h1v1h-1zM4.00 3h1v1h-1zM1.00 4h1v1h-1zM3.00 4h1v1h-1zM6.35 0h1v1h-1zM9.35 0h1v1h-1zM6.35 1h1v1h-1zM9.35 1h1v1h-1zM6.35 2h4v1h-4zM6.35 3h1v1h-1zM9.35 3h1v1h-1zM6.35 4h1v1h-1zM9.35 4h1v1h-1zM12.70 0h2v1h-2zM11.70 1h1v1h-1zM14.70 1h1v1h-1zM11.70 2h4v1h-4zM11.70 3h1v1h-1zM14.70 3h1v1h-1zM11.70 4h1v1h-1zM14.70 4h1v1h-1zM17.05 0h3v1h-3zM18.05 1h1v1h-1zM18.05 2h1v1h-1zM18.05 3h1v1h-1zM18.05 4h1v1h-1zM0.00 7h3v1h-3zM1.00 8h1v1h-1zM1.00 9h1v1h-1zM1.00 10h1v1h-1zM1.00 11h1v1h-1zM4.35 7h1v1h-1zM7.35 7h1v1h-1zM4.35 8h1v1h-1zM7.35 8h1v1h-1zM4.35 9h4v1h-4zM4.35 10h1v1h-1zM7.35 10h1v1h-1zM4.35 11h1v1h-1zM7.35 11h1v1h-1zM9.70 7h3v1h-3zM9.70 8h1v1h-1zM9.70 9h3v1h-3zM9.70 10h1v1h-1zM9.70 11h3v1h-3zM0.00 14h3v1h-3zM0.00 15h1v1h-1zM0.00 16h3v1h-3zM0.00 17h1v1h-1zM0.00 18h1v1h-1zM5.00 13h5v1h-5zM4.00 14h1v1h-1zM10.00 14h1v1h-1zM4.00 15h1v1h-1zM6.00 15h3v1h-3zM10.00 15h1v1h-1zM4.00 16h1v1h-1zM6.00 16h1v1h-1zM8.00 16h1v1h-1zM10.00 16h1v1h-1zM4.00 17h1v1h-1zM6.00 17h4v1h-4zM4.00 18h1v1h-1zM5.00 19h5v1h-5zM13.35 14h2v1h-2zM12.35 15h1v1h-1zM15.35 15h1v1h-1zM12.35 16h1v1h-1zM12.35 17h1v1h-1zM15.35 17h1v1h-1zM13.35 18h2v1h-2zM17.70 14h1v1h-1zM20.70 14h1v1h-1zM17.70 15h1v1h-1zM19.70 15h1v1h-1zM17.70 16h2v1h-2zM17.70 17h1v1h-1zM19.70 17h1v1h-1zM17.70 18h1v1h-1zM20.70 18h1v1h-1zM23.05 14h3v1h-3zM26.05 15h1v1h-1zM24.05 16h2v1h-2zM24.05 18h1v1h-1z"/></svg></h1>
+<header>
   <div>
-    <p>One line. Then go off.<br>The auditions are the film.</p>
+    <h1><svg viewBox="0 0 36.75 13" role="img" aria-label="What the F@ck?" shape-rendering="crispEdges"><path d="M0.00 0h1v1h-1zM4.00 0h1v1h-1zM0.00 1h1v1h-1zM2.00 1h1v1h-1zM4.00 1h1v1h-1zM0.00 2h1v1h-1zM2.00 2h1v1h-1zM4.00 2h1v1h-1zM0.00 3h1v1h-1zM2.00 3h1v1h-1zM4.00 3h1v1h-1zM1.00 4h1v1h-1zM3.00 4h1v1h-1zM6.35 0h1v1h-1zM9.35 0h1v1h-1zM6.35 1h1v1h-1zM9.35 1h1v1h-1zM6.35 2h4v1h-4zM6.35 3h1v1h-1zM9.35 3h1v1h-1zM6.35 4h1v1h-1zM9.35 4h1v1h-1zM12.70 0h2v1h-2zM11.70 1h1v1h-1zM14.70 1h1v1h-1zM11.70 2h4v1h-4zM11.70 3h1v1h-1zM14.70 3h1v1h-1zM11.70 4h1v1h-1zM14.70 4h1v1h-1zM17.05 0h3v1h-3zM18.05 1h1v1h-1zM18.05 2h1v1h-1zM18.05 3h1v1h-1zM18.05 4h1v1h-1zM24.05 0h3v1h-3zM25.05 1h1v1h-1zM25.05 2h1v1h-1zM25.05 3h1v1h-1zM25.05 4h1v1h-1zM28.40 0h1v1h-1zM31.40 0h1v1h-1zM28.40 1h1v1h-1zM31.40 1h1v1h-1zM28.40 2h4v1h-4zM28.40 3h1v1h-1zM31.40 3h1v1h-1zM28.40 4h1v1h-1zM31.40 4h1v1h-1zM33.75 0h3v1h-3zM33.75 1h1v1h-1zM33.75 2h3v1h-3zM33.75 3h1v1h-1zM33.75 4h3v1h-3zM0.00 7h3v1h-3zM0.00 8h1v1h-1zM0.00 9h3v1h-3zM0.00 10h1v1h-1zM0.00 11h1v1h-1zM5.00 6h5v1h-5zM4.00 7h1v1h-1zM10.00 7h1v1h-1zM4.00 8h1v1h-1zM6.00 8h3v1h-3zM10.00 8h1v1h-1zM4.00 9h1v1h-1zM6.00 9h1v1h-1zM8.00 9h1v1h-1zM10.00 9h1v1h-1zM4.00 10h1v1h-1zM6.00 10h4v1h-4zM4.00 11h1v1h-1zM5.00 12h5v1h-5zM13.35 7h2v1h-2zM12.35 8h1v1h-1zM15.35 8h1v1h-1zM12.35 9h1v1h-1zM12.35 10h1v1h-1zM15.35 10h1v1h-1zM13.35 11h2v1h-2zM17.70 7h1v1h-1zM20.70 7h1v1h-1zM17.70 8h1v1h-1zM19.70 8h1v1h-1zM17.70 9h2v1h-2zM17.70 10h1v1h-1zM19.70 10h1v1h-1zM17.70 11h1v1h-1zM20.70 11h1v1h-1zM23.05 7h3v1h-3zM26.05 8h1v1h-1zM24.05 9h2v1h-2zM24.05 11h1v1h-1z"/></svg></h1>
+    <p class="big">One line. Then go off.<br>The auditions are the&nbsp;film.</p>
     <p>A short film by Jade Bayonet. Austin, Texas, January 2027.</p>
   </div>
+  <a class="down" href="#steps" aria-label="Scroll down"><svg viewBox="0 0 7 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v1h-1zM3 1h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM2 6h3v1h-3zM3 7h1v1h-1z"/></svg></a>
 </header>
 
-<main>
-  <section class="block" style="padding-top:56px">
-    <h2>What you'll do</h2>
-    <div class="takes">
-    <div class="step">
-      <h3>1. Walk in</h3>
-      <div>
-        <p>It's just you, one person at a time. There's a camera and a backdrop. The whole thing takes 2 to 3 minutes.</p>
-      </div>
-    </div>
-    <div class="step">
-      <h3>2. Say the line</h3>
-      <div>
-        <p>Look at the camera and say:</p>
-        <p class="say">"What the f@ck?"</p>
-        <p>The tone is up to you.</p>
-      </div>
-    </div>
-    <div class="step">
-      <h3>3. Put a spin on it</h3>
-      <div>
-        <p>Now say it a few different ways. Like:</p>
-        <p>"What the f@ck is going on?"<br>"What the f@ck is happening?"<br>"What the f@ck is up with that?"</p>
-      </div>
-    </div>
+<main id="steps">
+  <section>
+    <h2>1. Walk in</h2>
+    <p>It’s just you, one person at a time. There’s a camera and a backdrop. The whole thing takes 2 to 3&nbsp;minutes.</p>
+  </section>
+
+  <section>
+    <h2>2. Say the line</h2>
+    <p>Look at the camera and say:</p>
+    <p><strong>“What the f@ck?”</strong></p>
+    <p>The tone is up to you.</p>
+  </section>
+
+  <section>
+    <h2>3. Put a spin on it</h2>
+    <p>Now say it a few different ways.&nbsp;Like:</p>
+    <p>“What the f@ck is going on?”<br>“What the f@ck is happening?”<br>“What the f@ck is up with that?”</p>
+  </section>
+
+  <section>
+    <h2>4. Go off</h2>
+    <p>Start with “What the f@ck?” and see where it takes you.</p>
+    <p>Talk to yourself. Talk to someone else. React to something real or completely made up.</p>
+    <p>Act it out. Get sidetracked. Repeat yourself. Go on a tangent. Whatever comes naturally.</p>
+    <div class="idea">
+      <p>Need an idea? Try this:</p>
+      <p class="big" id="line" aria-live="polite">You’re looking in the mirror and you’ve had enough of your own bullshit.</p>
+      <button type="button" id="next">Give me another</button>
+      <p>Use one, change it, or make up your own.</p>
     </div>
   </section>
 
-  <section class="block scene">
-    <div class="step">
-      <h3>4. Go off.</h3>
-      <div>
-        <p>Start with "What the f@ck?" and see where it takes you.</p>
-        <p>Talk to yourself. Talk to someone else. React to something real or completely made up.</p>
-        <p>Act it out. Get sidetracked. Repeat yourself. Go on a tangent. Whatever comes naturally.</p>
-        <div class="idea">
-          <p>Need an idea? Try this:</p>
-          <p class="line" id="line" aria-live="polite">You're looking in the mirror and you've had enough of your own bullshit.</p>
-          <button type="button" id="next">Give me another</button>
-          <p>Use one, change it, or make up your own.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
+  <section>
     <h2>Good to know</h2>
     <dl>
-      <div><dt>When</dt><dd>Early January 2027. I'll email you the date and your time.</dd></div>
-      <div><dt>Where</dt><dd>Austin, Texas. I'll email you the address.</dd></div>
+      <div><dt>When</dt><dd>Early January 2027. I’ll email you the date and your time.</dd></div>
+      <div><dt>Where</dt><dd>Austin, Texas. I’ll email you the address.</dd></div>
       <div><dt>Who</dt><dd>Anyone 18 or older. No experience needed.</dd></div>
-      <div><dt>Pay</dt><dd>It's unpaid.</dd></div>
-      <div><dt>Release</dt><dd>You'll sign one when you get there, so I can use your take.</dd></div>
+      <div><dt>Pay</dt><dd>It’s unpaid.</dd></div>
+      <div><dt>Release</dt><dd>You’ll sign one when you get there, so I can use your take.</dd></div>
       <div><dt>The cut</dt><dd>Not everyone makes the final film.</dd></div>
     </dl>
-    <a class="signup" href="https://tally.so/r/Vp8QDM">Sign up</a>
+  </section>
+
+  <section>
+    <h2 class="signup"><a href="https://tally.so/r/Vp8QDM">Sign up</a></h2>
+    <p>Questions? <a href="mailto:whatthefuckfilm@gmail.com">Email me</a> or find me on Instagram, <a href="https://www.instagram.com/jadebayonet">@jadebayonet</a>.</p>
   </section>
 </main>
 
-<footer>
-  <p>Questions? <a href="mailto:whatthefuckfilm@gmail.com">Email me</a> or find me on Instagram, <a href="https://www.instagram.com/jadebayonet">@jadebayonet</a>.</p>
-</footer>
-
 <script src="ideas.js"></script>
 <script>
-const lines = ideas.split("\n").map(l => l.trim()).filter(Boolean);
+// The ideas live in ideas.js. This part just shuffles them.
+const lines = ideas.split("\n").map(l => l.trim().replace(/'/g, "’")).filter(Boolean);
 const line = document.getElementById("line");
-if (lines.length) line.textContent = lines[0];
 let deck = [];
-document.getElementById("next").addEventListener("click", () => {
-  if (!deck.length) deck = lines.filter(l => l !== line.textContent).sort(() => Math.random() - 0.5);
-  line.textContent = deck.pop();
-});
+
+// Leave room for the longest idea, so the button doesn't jump around.
+function holdSpace() {
+  const now = line.textContent;
+  line.style.minHeight = "";
+  let tallest = 0;
+  for (const l of lines) { line.textContent = l; tallest = Math.max(tallest, line.offsetHeight); }
+  line.textContent = now;
+  line.style.minHeight = tallest + "px";
+}
+
+if (lines.length) {
+  line.textContent = lines[0];
+  holdSpace();
+  document.fonts.ready.then(holdSpace);
+  let width = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; holdSpace(); } });
+  document.getElementById("next").addEventListener("click", () => {
+    if (!deck.length) deck = lines.filter(l => l !== line.textContent).sort(() => Math.random() - 0.5);
+    if (deck.length) line.textContent = deck.pop();
+  });
+}
 </script>
 </body>
 </html>
