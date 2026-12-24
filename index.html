@@ -37,10 +37,12 @@ h3 { font: 400 clamp(24px, 2.1vw, 30px)/1.1 "Silkscreen", monospace; text-wrap: 
 .takes .say { font-size: clamp(28px, 2.8vw, 36px); line-height: 1.2; margin-bottom: 24px; }
 
 .scene { background: var(--black); color: var(--lime); }
-.line { margin-top: 12px; font-size: clamp(24px, 3.6vw, 44px); line-height: 1.3; max-width: 30ch; min-height: 7.8em; }
+.line { margin-top: 12px; font-size: clamp(24px, 3.6vw, 44px); line-height: 1.3; max-width: 30ch; min-height: 6.5em; }
 button { font: 400 24px/1.2 "Silkscreen", monospace; color: var(--black); background: var(--lime); border: 0; border-radius: 0; padding: 18px 24px; margin-top: 32px; cursor: pointer; }
 button:hover { background: #fff; }
 button:active { transform: translateY(4px); }
+.go { max-width: 52ch; margin-bottom: 40px; }
+.go p + p { margin-top: 12px; }
 .scene .note { max-width: 46ch; }
 .scene .note + .note, button + .note { margin-top: 32px; }
 
@@ -52,7 +54,7 @@ footer { padding: 0 var(--edge) var(--edge); }
 footer p { overflow-wrap: anywhere; }
 
 @media (min-width: 1000px) {
-  .line { min-height: 5.2em; }
+  .line { min-height: 3.9em; }
   .takes { grid-template-columns: repeat(3, 1fr); gap: 40px; }
   dl > div { display: grid; grid-template-columns: 10ch 1fr; gap: 24px; }
 }
@@ -80,21 +82,25 @@ footer p { overflow-wrap: anywhere; }
         <h3>2. Say the line</h3>
         <p>Look at the camera and say:</p>
         <p class="say">"What the f@ck?"</p>
-        <p>The tone is up to you. Mad, confused, heartbroken, thrilled. You decide.</p>
+        <p>The tone is up to you.</p>
       </div>
       <div>
         <h3>3. Put a spin on it</h3>
-        <p>Now riff on it a little. Add to it, change it, play around. Like:</p>
-        <p>"What the f@ck is going on?"<br>"What the f@ck is happening?"</p>
+        <p>Now say it a few different ways. Like:</p>
+        <p>"What the f@ck is going on?"<br>"What the f@ck is happening?"<br>"What the f@ck is up with that?"</p>
       </div>
     </div>
   </section>
 
   <section class="block scene">
-    <h3>4. Make it a scene</h3>
-    <p class="note">Now say it to someone. You decide who they are and what they did. Keep it short.</p>
-    <p class="note">Need an idea? Try this one:</p>
-    <p class="line" id="line" aria-live="polite">What the f@ck, Kevin? I thought you said you'd have this paperwork on my desk by 3. This is unacceptable.</p>
+    <h3>4. Go off.</h3>
+    <div class="go">
+      <p>Start with "What the f@ck?" and see where it takes you.</p>
+      <p>Talk to yourself. Talk to someone else. React to something real or completely made up.</p>
+      <p>Act it out. Get sidetracked. Repeat yourself. Go on a tangent. Whatever comes naturally.</p>
+    </div>
+    <p class="note">Need an idea? Try this:</p>
+    <p class="line" id="line" aria-live="polite">You're looking in the mirror and you've had enough of your own bullshit.</p>
     <button type="button" id="next">Give me another</button>
     <p class="note">Use one, change it, or make up your own.</p>
   </section>
@@ -121,6 +127,7 @@ footer p { overflow-wrap: anywhere; }
 <script>
 const lines = ideas.split("\n").map(l => l.trim()).filter(Boolean);
 const line = document.getElementById("line");
+if (lines.length) line.textContent = lines[0];
 let deck = [];
 document.getElementById("next").addEventListener("click", () => {
   if (!deck.length) deck = lines.filter(l => l !== line.textContent).sort(() => Math.random() - 0.5);
